@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keven Xu Deleglise — La rigueur d'un artiste, la curiosité d'un inventeur</title>
+<meta name="description" content="Keven Xu Deleglise, 15 ans. Pianiste, dessinateur et roboticien franco-chinois entre Neuchâtel et Shanghai. Un apprentissage entre art, design et technique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   KEVEN XU DELEGLISE — site personnel
+   Direction : « Programme de récital × table à dessin »
+   Hérité de raphaelcolin.ch & veneziela-naydenova.com :
+   papier chaud, encre charbon, serif classique, retenue suisse.
+   Différenciation : la partition rencontre la feuille de dessin.
+   ============================================================ */
+
+:root{
+  /* Palette — papier 60% / encre 30% / bronze 10% */
+  --paper:        #F4EFE6;
+  --paper-deep:   #EDE6D8;
+  --ink:          #1D1A16;
+  --charcoal:     #565047;
+  --faint:        #8A8275;
+  --line:         rgba(29,26,22,.16);
+  --line-soft:    rgba(29,26,22,.08);
+  --bronze:       #9C6B2F;
+  --bronze-deep:  #7A5222;
+
+  /* Typographie */
+  --f-display: "Fraunces", "Playfair Display", Georgia, serif;
+  --f-body:    "Newsreader", Georgia, serif;
+  --f-mono:    "IBM Plex Mono", "Courier New", monospace;
+
+  /* Échelle fluide */
+  --fs-hero:   clamp(2.7rem, 11vw, 8.5rem);
+  --fs-h2:     clamp(1.9rem, 4vw, 3rem);
+  --fs-body:   clamp(1.02rem, 1.4vw, 1.15rem);
+  --fs-small:  .82rem;
+
+  /* Rythme & mouvement */
+  --ease-out:  cubic-bezier(.16, 1, .3, 1);
+  --t-fast:    180ms;
+  --t-mid:     380ms;
+  --t-scene:   720ms;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:var(--fs-body);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ——— Grain de papier, par-dessus tout ——— */
+body::after{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:999;
+  opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+::selection{background:var(--bronze);color:var(--paper)}
+
+/* ——— Accessibilité ——— */
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:2px}
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:1001;
+  background:var(--ink);color:var(--paper);
+  padding:.6rem 1.2rem;font-family:var(--f-mono);font-size:var(--fs-small);
+}
+.skip-link:focus{left:1rem;top:1rem}
+
+/* ================= NAVIGATION ================= */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1180px;margin:0 auto;
+  padding:.85rem clamp(1.2rem,4vw,2.5rem);
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+}
+.brand{
+  font-family:var(--f-display);font-weight:600;
+  font-size:1.05rem;letter-spacing:.02em;
+  color:var(--ink);text-decoration:none;white-space:nowrap;
+}
+.brand em{font-style:italic;font-weight:300;color:var(--bronze)}
+.topnav{display:flex;gap:clamp(.8rem,2vw,1.6rem);flex-wrap:wrap}
+.topnav a{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;
+  text-transform:uppercase;text-decoration:none;color:var(--charcoal);
+  padding:.35rem 0;position:relative;transition:color var(--t-fast) var(--ease-out);
+}
+.topnav a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+  background:var(--bronze);transition:width var(--t-mid) var(--ease-out);
+}
+.topnav a:hover{color:var(--ink)}
+.topnav a:hover::after{width:100%}
+
+/* ================= HERO ================= */
+.hero{
+  position:relative;
+  max-width:1180px;margin:0 auto;
+  padding:clamp(3rem,7vh,5.5rem) clamp(1.2rem,4vw,2.5rem) clamp(2.5rem,6vh,4.5rem);
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(260px,.85fr);
+  gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:end;
+}
+
+/* Portées en fond de héros — cinq lignes comme une partition */
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0, transparent 118px,
+      var(--line-soft) 118px, var(--line-soft) 119px,
+      transparent 119px, transparent 122px,
+      var(--line-soft) 122px, var(--line-soft) 123px,
+      transparent 123px, transparent 126px,
+      var(--line-soft) 126px, var(--line-soft) 127px,
+      transparent 127px, transparent 130px,
+      var(--line-soft) 130px, var(--line-soft) 131px,
+      transparent 131px, transparent 134px,
+      var(--line-soft) 134px, var(--line-soft) 135px,
+      transparent 135px, transparent 236px
+    );
+  mask-image:linear-gradient(to bottom, black 60%, transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+.hero-copy{min-width:0}
+.hero-kicker{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--bronze);
+  display:flex;align-items:center;gap:.8rem;
+}
+.hero-kicker::after{content:"";height:1px;width:3.2rem;background:var(--bronze);opacity:.5}
+
+.hero-title{
+  font-family:var(--f-display);
+  font-weight:900;
+  font-size:var(--fs-hero);
+  line-height:.95;
+  letter-spacing:-.03em;
+  margin-top:1.2rem;
+  text-wrap:balance;
+}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .line > span{display:inline-block}
+.hero-title .surname{
+  font-weight:300;font-style:italic;letter-spacing:-.01em;
+  color:var(--charcoal);
+}
+.hero-motto{
+  margin-top:1.6rem;
+  font-family:var(--f-display);font-style:italic;font-weight:300;
+  font-size:clamp(1.15rem,2.2vw,1.5rem);
+  color:var(--ink);max-width:26ch;
+}
+.hero-motto::before{content:"«\00a0"}
+.hero-motto::after{content:"\00a0»"}
+.hero-objective{
+  margin-top:1.8rem;max-width:min(46ch,100%);color:var(--charcoal);
+}
+.hero-objective strong{color:var(--ink);font-weight:500}
+
+/* Polaroid + sceau */
+.hero-figure{
+  position:relative;
+  justify-self:end;
+  transform:rotate(2.2deg);
+  width:min(340px,100%);
+}
+.hero-figure .frame{
+  background:#FBF8F1;
+  padding:12px 12px 44px;
+  border:1px solid var(--line);
+  box-shadow:
+    0 2px 6px rgba(29,26,22,.10),
+    0 18px 44px rgba(29,26,22,.16);
+}
+.hero-figure img{
+  display:block;width:100%;height:auto;
+  filter:grayscale(1) contrast(1.04);
+}
+.hero-figure figcaption{
+  position:absolute;bottom:13px;left:0;right:0;
+  text-align:center;
+  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--faint);
+}
+/* Sceau « 15 ans » */
+.seal{
+  position:absolute;top:-34px;left:-44px;z-index:2;
+  width:104px;height:104px;border-radius:50%;
+  border:1.5px solid var(--bronze);
+  display:grid;place-items:center;
+  color:var(--bronze);
+  font-family:var(--f-display);font-weight:600;
+  font-size:1.05rem;letter-spacing:.12em;
+  transform:rotate(-11deg);
+  background:color-mix(in srgb, var(--paper) 70%, transparent);
+  box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4.5px var(--bronze);
+}
+.seal small{
+  display:block;font-family:var(--f-mono);font-size:.55rem;
+  letter-spacing:.3em;text-transform:uppercase;text-align:center;
+}
+
+.hero-facts{
+  grid-column:1 / -1;
+  margin-top:clamp(1.5rem,3vh,2.5rem);
+  padding-top:1.2rem;
+  border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:.5rem 2.6rem;
+  font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;
+  color:var(--charcoal);
+}
+.hero-facts b{color:var(--ink);font-weight:500}
+
+/* ================= SECTIONS ================= */
+section{max-width:1180px;margin:0 auto;padding:clamp(3rem,7vh,5rem) clamp(1.2rem,4vw,2.5rem)}
+.section-head{
+  display:flex;align-items:baseline;gap:1.4rem;
+  margin-bottom:clamp(1.8rem,4vh,3rem);
+}
+.section-num{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.2em;
+  color:var(--bronze);
+}
+.section-head h2{
+  font-family:var(--f-display);font-weight:600;
+  font-size:var(--fs-h2);letter-spacing:-.02em;line-height:1.05;
+}
+.section-head .rule{flex:1;height:1px;background:var(--line);align-self:center;min-width:2rem}
+
+/* ——— Profil ——— */
+.profil-grid{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);
+  gap:clamp(2rem,5vw,4.5rem);align-items:start;
+}
+.profil-text p{max-width:56ch;color:var(--charcoal)}
+.profil-text p + p{margin-top:1rem}
+.profil-text p strong{color:var(--ink);font-weight:500}
+.profil-text .lead{
+  font-family:var(--f-display);font-weight:300;font-style:italic;
+  font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.45;
+  color:var(--ink);max-width:40ch;
+}
+.profil-quote{
+  border-left:2px solid var(--bronze);
+  padding:.4rem 0 .4rem 1.4rem;
+}
+.profil-quote p{font-family:var(--f-body);font-style:italic;color:var(--ink)}
+
+/* Deux mondes (musique / atelier) */
+.mondes{
+  margin-top:clamp(2rem,4vh,3rem);
+  display:grid;grid-template-columns:1fr 1fr;
+  border:1px solid var(--line);
+}
+.monde{padding:clamp(1.4rem,3vw,2.4rem)}
+.monde + .monde{border-left:1px solid var(--line)}
+.monde h3{
+  font-family:var(--f-display);font-weight:600;font-size:1.3rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.monde h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--bronze);flex:none}
+.monde ul{list-style:none;margin-top:1rem}
+.monde li{
+  padding:.55rem 0;border-bottom:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;gap:1rem;
+  color:var(--charcoal);
+}
+.monde li:last-child{border-bottom:none}
+.monde li b{color:var(--ink);font-weight:500}
+.monde li .when{font-family:var(--f-mono);font-size:.72rem;color:var(--faint);white-space:nowrap;padding-top:.25rem}
+
+/* ——— Distinctions : la partition ——— */
+.distinctions{
+  position:relative;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0, transparent 43px,
+      var(--line-soft) 43px, var(--line-soft) 44px,
+      transparent 44px, transparent 47px,
+      var(--line-soft) 47px, var(--line-soft) 48px,
+      transparent 48px, transparent 51px,
+      var(--line-soft) 51px, var(--line-soft) 52px,
+      transparent 52px, transparent 55px,
+      var(--line-soft) 55px, var(--line-soft) 56px,
+      transparent 56px, transparent 59px,
+      var(--line-soft) 59px, var(--line-soft) 60px,
+      transparent 60px, transparent 103px
+    );
+}
+.awards{list-style:none;max-width:900px}
+.award{
+  display:grid;
+  grid-template-columns:86px 1fr auto;
+  gap:1.4rem;align-items:baseline;
+  padding:1.05rem .4rem;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  transition:background var(--t-mid) var(--ease-out);
+}
+.award:hover{background:rgba(156,107,47,.05)}
+.award .year{
+  font-family:var(--f-mono);font-size:.85rem;color:var(--bronze);
+  letter-spacing:.1em;
+}
+.award .what{color:var(--ink)}
+.award .what small{display:block;color:var(--faint);font-size:.86em;margin-top:.1rem}
+.award .rank{
+  font-family:var(--f-display);font-weight:600;font-style:italic;
+  font-size:.95rem;color:var(--bronze);white-space:nowrap;
+}
+.award .rank.first{color:var(--bronze-deep)}
+
+/* ——— Sur scène ——— */
+.scene-grid{
+  display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);
+  gap:clamp(2rem,5vw,4rem);align-items:start;
+}
+.scene-figure{position:relative;transform:rotate(-1.6deg);width:min(480px,100%)}
+.scene-figure .frame{
+  background:#FBF8F1;padding:10px 10px 34px;border:1px solid var(--line);
+  box-shadow:0 2px 6px rgba(29,26,22,.10), 0 18px 44px rgba(29,26,22,.16);
+}
+.scene-figure img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
+.scene-figure figcaption{
+  position:absolute;bottom:9px;left:0;right:0;text-align:center;
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--faint);
+}
+.concerts{list-style:none}
+.concerts li{
+  padding:1rem .2rem;border-bottom:1px solid var(--line-soft);
+  display:grid;grid-template-columns:110px 1fr;gap:1.2rem;align-items:baseline;
+}
+.concerts .date{font-family:var(--f-mono);font-size:.76rem;color:var(--bronze);letter-spacing:.06em}
+.concerts .what b{font-weight:500}
+.concerts .what small{display:block;color:var(--faint);margin-top:.15rem;font-size:.88em}
+
+/* ——— Technique : feuille de dessin technique ——— */
+.technique{
+  position:relative;
+}
+.technique::before{
+  content:"";position:absolute;inset:clamp(0rem,2vh,1rem) clamp(0rem,1vw,1rem);
+  z-index:-1;
+  background:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 80% 90% at 50% 40%, black 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 40%, black 30%, transparent 100%);
+}
+.tech-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);
+}
+.tech-cell{
+  background:var(--paper);padding:clamp(1.3rem,3vw,2.2rem);
+  transition:background var(--t-mid) var(--ease-out);
+}
+.tech-cell:hover{background:var(--paper-deep)}
+.tech-cell .tag{
+  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--bronze);
+}
+.tech-cell h3{
+  font-family:var(--f-display);font-weight:600;font-size:1.25rem;
+  margin-top:.6rem;
+}
+.tech-cell p{margin-top:.5rem;color:var(--charcoal);font-size:.95em}
+
+/* ——— Langues ——— */
+.langues{max-width:900px}
+.lang-row{
+  display:grid;grid-template-columns:130px 1fr auto;gap:1.5rem;
+  align-items:center;padding:.85rem .2rem;border-bottom:1px solid var(--line-soft);
+}
+.lang-row .name{font-family:var(--f-display);font-weight:600;font-size:1.05rem}
+.lang-row .meter{height:3px;background:var(--line-soft);position:relative}
+.lang-row .meter i{
+  position:absolute;inset:0 auto 0 0;background:var(--bronze);
+  transform-origin:left;transform:scaleX(0);
+  transition:transform 900ms var(--ease-out);
+}
+.lang-row .level{font-family:var(--f-mono);font-size:.72rem;color:var(--faint);letter-spacing:.08em}
+
+/* ——— Atelier (gravure / dessin) ——— */
+.atelier-grid{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);
+  gap:clamp(2rem,5vw,4rem);align-items:start;
+}
+.atelier-list{list-style:none;max-width:60ch}
+.atelier-list li{
+  padding:.8rem .2rem;border-bottom:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;gap:1rem;color:var(--charcoal);
+}
+.atelier-list b{color:var(--ink);font-weight:500}
+.atelier-list .when{font-family:var(--f-mono);font-size:.72rem;color:var(--faint);white-space:nowrap;padding-top:.3rem}
+
+/* ——— Contact / footer ——— */
+.contact{
+  border-top:1px solid var(--line);
+  background:var(--paper-deep);
+}
+.contact-inner{
+  max-width:1180px;margin:0 auto;
+  padding:clamp(3rem,7vh,5rem) clamp(1.2rem,4vw,2.5rem);
+  text-align:center;
+}
+.contact h2{
+  font-family:var(--f-display);font-weight:300;font-style:italic;
+  font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.01em;
+}
+.contact .lines{
+  margin-top:2rem;display:inline-flex;flex-direction:column;gap:.7rem;
+  font-family:var(--f-mono);font-size:.85rem;letter-spacing:.06em;color:var(--charcoal);
+}
+.contact .lines a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--bronze);transition:color var(--t-fast)}
+.contact .lines a:hover{color:var(--bronze)}
+.contact .sig{
+  margin-top:3rem;font-family:var(--f-display);font-style:italic;
+  font-size:.95rem;color:var(--faint);
+}
+
+/* ================= RÉVÉLATIONS ================= */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity var(--t-scene) var(--ease-out), transform var(--t-scene) var(--ease-out)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* Séquence d'entrée orchestrée (chargement) */
+@keyframes riseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes stampIn{
+  0%{opacity:0;transform:rotate(-11deg) scale(1.7)}
+  60%{opacity:1;transform:rotate(-11deg) scale(.94)}
+  100%{opacity:1;transform:rotate(-11deg) scale(1)}
+}
+@keyframes slideLeft{from{opacity:0;transform:rotate(2.2deg) translateX(40px)}to{opacity:1;transform:rotate(2.2deg) translateX(0)}}
+.boot .hero-kicker{animation:riseIn 700ms var(--ease-out) both .05s}
+.boot .hero-title .line > span{animation:riseIn 800ms var(--ease-out) both}
+.boot .hero-title .line:nth-child(1) > span{animation-delay:.15s}
+.boot .hero-title .line:nth-child(2) > span{animation-delay:.27s}
+.boot .hero-title .line:nth-child(3) > span{animation-delay:.39s}
+.boot .hero-motto{animation:riseIn 700ms var(--ease-out) both .55s}
+.boot .hero-objective{animation:riseIn 700ms var(--ease-out) both .68s}
+.boot .hero-figure{animation:slideLeft 900ms var(--ease-out) both .5s}
+.boot .seal{animation:stampIn 650ms var(--ease-out) both 1.15s}
+.boot .hero-facts{animation:riseIn 700ms var(--ease-out) both .85s}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-figure{justify-self:start;margin:2.6rem 0 0 3rem}
+  .profil-grid,.scene-grid,.atelier-grid{grid-template-columns:1fr}
+  .scene-figure{margin:0 auto}
+}
+@media (max-width:640px){
+  .mondes{grid-template-columns:1fr}
+  .monde + .monde{border-left:none;border-top:1px solid var(--line)}
+  .award{grid-template-columns:64px 1fr;gap:.9rem}
+  .award .rank{grid-column:2;justify-self:start}
+  .concerts li{grid-template-columns:84px 1fr}
+  .topnav{display:none}
+  .hero-figure{margin:2.4rem 0 0 2.4rem;width:min(290px,86%)}
+  .seal{width:84px;height:84px;top:-26px;left:-18px;font-size:.92rem}
+}
+
+/* ================= MOUVEMENT RÉDUIT ================= */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+  .lang-row .meter i{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<!-- ================= NAV ================= -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#haut">Keven Xu Deleglise <em>· 15 ans</em></a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="#profil">Profil</a>
+      <a href="#distinctions">Distinctions</a>
+      <a href="#scene">Sur scène</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#technique">Technique</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<!-- ================= HERO ================= -->
+<div class="hero" id="haut">
+  <div class="hero-copy">
+    <p class="hero-kicker">Pianiste · Dessinateur · Roboticien</p>
+    <h1 class="hero-title">
+      <span class="line"><span>Keven</span></span>
+      <span class="line"><span class="surname">Xu Deleglise</span></span>
+    </h1>
+    <p class="hero-motto">La rigueur d'un artiste, la curiosité d'un inventeur.</p>
+    <p class="hero-objective">
+      <strong>Objectif</strong> — un apprentissage entre
+      <strong>art, design et technique</strong>.
+    </p>
+  </div>
+
+  <figure class="hero-figure">
+    <div class="seal" aria-hidden="true"><span>15<small>ANS</small></span></div>
+    <div class="frame">
+      <img src="assets/portrait.png" alt="Portrait de Keven Xu Deleglise, noir et blanc" width="460" height="702">
+    </div>
+    <figcaption>Portrait · atelier</figcaption>
+  </figure>
+
+  <div class="hero-facts">
+    <span>Franco-<b>chinois</b></span>
+    <span>Né le <b>10 août 2011</b> à Shanghai</span>
+    <span>Entre <b>Neuchâtel</b> et <b>Shanghai</b></span>
+    <span>11<sup>e</sup> HarmoS · Saint-Aubin-Sauges</span>
+  </div>
+</div>
+
+<!-- ================= PROFIL ================= -->
+<section id="profil">
+  <div class="section-head reveal">
+    <span class="section-num">01</span>
+    <h2>Profil</h2>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+  <div class="profil-grid">
+    <div class="profil-text reveal">
+      <p class="lead">Quinze ans, un piano et un carnet de croquis. Je dessine ce que je vois, je joue ce que j'entends, et je démonte tout ce qui peut se démonter.</p>
+      <p>Franco-chinois, j'ai grandi entre <strong>Neuchâtel et Shanghai</strong> — deux langues,
+      deux cultures, une même conviction&nbsp;: <strong>les belles choses sont celles qui fonctionnent.</strong></p>
+      <p>Le piano depuis l'enfance, le fusain et la gravure à l'atelier, la robotique en compétition&nbsp;:
+      trois façons de chercher la même chose — la justesse, celle de l'oreille, du trait et du circuit.</p>
+    </div>
+    <aside class="profil-quote reveal">
+      <p>«&nbsp;La rigueur d'un artiste, la curiosité d'un inventeur.&nbsp;»</p>
+      <p style="margin-top:.9rem;font-style:normal;font-size:.9em;color:var(--faint)">— ce qui me définit, d'un côté et de l'autre.</p>
+    </aside>
+  </div>
+
+  <div class="mondes reveal">
+    <div class="monde">
+      <h3><span class="dot" aria-hidden="true"></span>Musique</h3>
+      <ul>
+        <li><span><b>Piano</b> — Cursus Cx, niveau secondaire II · CMNE, classe de V.&nbsp;Naydenova</span><span class="when">depuis 2018</span></li>
+        <li><span><b>Trombone</b> — CMNE, classe de M.&nbsp;Rosselat</span><span class="when">depuis 2025</span></li>
+      </ul>
+    </div>
+    <div class="monde">
+      <h3><span class="dot" aria-hidden="true"></span>Arts visuels</h3>
+      <ul>
+        <li><span>Dessin · fusain · gravure — <b>Atelier Coulibulus</b></span><span class="when">depuis 2022</span></li>
+        <li><span>Atelier <b>Cécile Girard</b></span><span class="when">2020–2021</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DISTINCTIONS ================= -->
+<section id="distinctions" class="distinctions">
+  <div class="section-head reveal">
+    <span class="section-num">02</span>
+    <h2>Distinctions</h2>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+  <ul class="awards">
+    <li class="award reveal">
+      <span class="year">2026</span>
+      <span class="what"><b>1<sup>er</sup> prix</b> — Jeunes Talents de la Grande Béroche <small>piano &amp; arts visuels</small></span>
+      <span class="rank first">1<sup>er</sup> prix</span>
+    </li>
+    <li class="award reveal">
+      <span class="year">2025</span>
+      <span class="what"><b>2<sup>e</sup> prix</b> — Concours Suisse de Musique pour la Jeunesse (CSMJ) <small>piano solo</small></span>
+      <span class="rank">2<sup>e</sup> prix</span>
+    </li>
+    <li class="award reveal">
+      <span class="year">2025</span>
+      <span class="what"><b>2<sup>e</sup> prix</b> — Concours artistique du Scribe, Moudon <small>dessin</small></span>
+      <span class="rank">2<sup>e</sup> prix</span>
+    </li>
+    <li class="award reveal">
+      <span class="year">2024</span>
+      <span class="what"><b>2<sup>e</sup> prix</b> — Arcobot, Bienne · <b>3<sup>e</sup> prix</b> World Robot Olympiad <small>robotique</small></span>
+      <span class="rank">2<sup>e</sup> · 3<sup>e</sup> prix</span>
+    </li>
+    <li class="award reveal">
+      <span class="year">2023</span>
+      <span class="what"><b>2<sup>e</sup> prix</b> — CSMJ <small>piano solo</small></span>
+      <span class="rank">2<sup>e</sup> prix</span>
+    </li>
+    <li class="award reveal">
+      <span class="year">2022</span>
+      <span class="what"><b>1<sup>er</sup> prix</b> — 10<sup>e</sup> Concours international de piano de Fribourg <small>piano solo</small></span>
+      <span class="rank first">1<sup>er</sup> prix</span>
+    </li>
+    <li class="award reveal">
+      <span class="year">2022</span>
+      <span class="what"><b>3<sup>e</sup> prix</b> — CSMJ, avec Emma Deleglise <small>piano duo</small></span>
+      <span class="rank">3<sup>e</sup> prix</span>
+    </li>
+    <li class="award reveal">
+      <span class="year">2021</span>
+      <span class="what"><b>3<sup>e</sup> prix</b> — CSMJ <small>piano solo</small></span>
+      <span class="rank">3<sup>e</sup> prix</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ================= SUR SCÈNE ================= -->
+<section id="scene">
+  <div class="section-head reveal">
+    <span class="section-num">03</span>
+    <h2>Sur scène</h2>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+  <div class="scene-grid">
+    <figure class="scene-figure reveal">
+      <div class="frame">
+        <img src="assets/scene.png" alt="Keven au piano Steinway &amp; Sons lors d'un concert, noir et blanc" width="660" height="262">
+      </div>
+      <figcaption>Sur scène</figcaption>
+    </figure>
+    <ul class="concerts reveal">
+      <li>
+        <span class="date">2026</span>
+        <span class="what"><b>Les Trombones en Trombone</b> — Genève <small>ensemble de trombones</small></span>
+      </li>
+      <li>
+        <span class="date">2022–2024</span>
+        <span class="what"><b>WE du piano</b> — Neuchâtel <small>trois éditions consécutives</small></span>
+      </li>
+      <li>
+        <span class="date">2022</span>
+        <span class="what"><b>Concert des Lauréats</b> — Fribourg <small>Concours international de piano</small></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ATELIER ================= -->
+<section id="atelier">
+  <div class="section-head reveal">
+    <span class="section-num">04</span>
+    <h2>À l'atelier</h2>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+  <div class="atelier-grid">
+    <div class="reveal">
+      <ul class="atelier-list">
+        <li><span><b>Dessin · fusain · gravure</b> — Atelier Coulibulus</span><span class="when">depuis 2022</span></li>
+        <li><span><b>Atelier Cécile Girard</b> — premières pratiques artistiques</span><span class="when">2020–2021</span></li>
+        <li><span><b>2<sup>e</sup> prix</b> — Concours artistique du Scribe, Moudon (dessin)</span><span class="when">2025</span></li>
+        <li><span><b>1<sup>er</sup> prix</b> — Jeunes Talents de la Grande Béroche, volet arts visuels</span><span class="when">2026</span></li>
+      </ul>
+    </div>
+    <figure class="scene-figure reveal">
+      <div class="frame">
+        <img src="assets/atelier.png" alt="Keven dessinant au fusain un visage à l'atelier" width="700" height="290">
+      </div>
+      <figcaption>À l'atelier</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= TECHNIQUE ================= -->
+<section id="technique" class="technique">
+  <div class="section-head reveal">
+    <span class="section-num">05</span>
+    <h2>Technique</h2>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+  <div class="tech-grid reveal">
+    <div class="tech-cell">
+      <span class="tag">Robotique</span>
+      <h3>WRO · Arcobot</h3>
+      <p>3<sup>e</sup> prix à la World Robot Olympiad, 2<sup>e</sup> prix à Arcobot Bienne — construire, programmer, faire gagner.</p>
+    </div>
+    <div class="tech-cell">
+      <span class="tag">Construction</span>
+      <h3>Lego</h3>
+      <p>Démonter tout ce qui peut se démonter — et le remonter en mieux.</p>
+    </div>
+    <div class="tech-cell">
+      <span class="tag">Raisonnement</span>
+      <h3>Maths &amp; géométrie</h3>
+      <p>La rigueur du trait et de la preuve, la même au piano et sur le papier.</p>
+    </div>
+    <div class="tech-cell">
+      <span class="tag">Langues</span>
+      <h3>Quatre codes</h3>
+      <p>Français &amp; chinois bilingues · anglais bonnes notions · allemand niveau scolaire.</p>
+    </div>
+  </div>
+
+  <div class="langues reveal" style="margin-top:clamp(2rem,4vh,3rem)">
+    <div class="lang-row">
+      <span class="name">Français</span>
+      <span class="meter" aria-hidden="true"><i></i></span>
+      <span class="level">bilingue</span>
+    </div>
+    <div class="lang-row">
+      <span class="name">Chinois</span>
+      <span class="meter" aria-hidden="true"><i></i></span>
+      <span class="level">bilingue</span>
+    </div>
+    <div class="lang-row">
+      <span class="name">Anglais</span>
+      <span class="meter" aria-hidden="true"><i></i></span>
+      <span class="level">bonnes notions</span>
+    </div>
+    <div class="lang-row">
+      <span class="name">Allemand</span>
+      <span class="meter" aria-hidden="true"><i></i></span>
+      <span class="level">niveau scolaire</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<footer id="contact" class="contact">
+  <div class="contact-inner reveal">
+    <h2>Écrivez-moi</h2>
+    <div class="lines">
+      <span>Canton de Neuchâtel · Suisse</span>
+      <span><a href="mailto:keven.deleglise@gmail.com">keven.deleglise@gmail.com</a></span>
+    </div>
+    <p class="sig">Keven Xu Deleglise — Franco-chinois, né le 10 août 2011 à Shanghai.</p>
+  </div>
+</footer>
+</main>
+
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var noanim  = location.search.indexOf("noanim") !== -1;
+
+  /* Séquence d'entrée au chargement */
+  window.addEventListener("load", function(){ if(!noanim) document.body.classList.add("boot"); });
+
+  /* Révélations au scroll */
+  if (!reduced && !noanim && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e, i){
+        if (e.isIntersecting){
+          var el = e.target;
+          var siblings = Array.prototype.filter.call(
+            el.parentElement.children, function(c){ return c.classList.contains("reveal"); });
+          var idx = siblings.indexOf(el);
+          el.style.transitionDelay = Math.min(idx * 70, 420) + "ms";
+          el.classList.add("is-in");
+          io.unobserve(el);
+        }
+      });
+    }, {threshold:.15, rootMargin:"0px 0px -6% 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("is-in"); });
+  }
+
+  /* Barres de langues */
+  if (!reduced && "IntersectionObserver" in window){
+    var levels = [1, 1, .55, .4]; /* fr, zh, en, de */
+    var langs = document.querySelectorAll(".lang-row .meter i");
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          langs.forEach(function(bar, i){
+            setTimeout(function(){ bar.style.transform = "scaleX(" + (levels[i]||.3) + ")"; }, i * 120);
+          });
+          io2.disconnect();
+        }
+      });
+    }, {threshold:.4});
+    document.querySelectorAll(".langues").forEach(function(el){ io2.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
