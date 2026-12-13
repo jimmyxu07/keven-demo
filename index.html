@@ -162,7 +162,14 @@ body::after{
   margin-top:1.2rem;
   text-wrap:balance;
 }
-.hero-title .line{display:block;overflow:hidden}
+.hero-title .line{
+  display:block;
+  overflow:hidden;
+  /* 撑开裁剪窗口，避免 Fraunces 斜体的 g/j 等下伸部被行盒裁掉；
+     等量负 margin 抵消多出的视觉行距 */
+  padding-bottom:.22em;
+  margin-bottom:-.22em;
+}
 .hero-title .line > span{display:inline-block}
 .hero-title .surname{
   font-weight:300;font-style:italic;letter-spacing:-.01em;
