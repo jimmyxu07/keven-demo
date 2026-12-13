@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers 静态资源配置 — 由 WorkBuddy 生成
+  // assets 指向仓库根目录：index.html 即首页，assets/ 下为图片
+  "name": "keven-demo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}
